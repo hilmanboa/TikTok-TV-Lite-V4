@@ -1,0 +1,19 @@
+BUILD V4 TANPA KOMPILER LOKAL TERMUX
+
+Kenapa?
+Android SDK Build Tools yang terunduh di Termux berisi executable x86-64, sedangkan HP ARM64. Proyek ini menggunakan GitHub Actions (runner Ubuntu x86-64) untuk build APK.
+
+Langkah:
+1. Buat repository GitHub baru, misalnya TikTok-TV-Lite-V4.
+2. Upload seluruh isi folder proyek ini ke root repository, termasuk folder tersembunyi .github/workflows.
+3. Buka tab Actions pada repository.
+4. Pilih workflow "Build TikTok TV Lite APK".
+5. Tekan Run workflow, lalu konfirmasi.
+6. Tunggu sampai job hijau/berhasil.
+7. Buka hasil run, bagian Artifacts, unduh TikTok-TV-Lite-V4-debug.
+8. Ekstrak ZIP artifact untuk mendapatkan app-debug.apk.
+
+Catatan:
+- File APK debug belum ditandatangani untuk distribusi publik, tetapi dapat dipasang untuk pengujian.
+- Build ini tidak memperbaiki pembatasan TikTok. Auto-close popup tetap percobaan dan bergantung pada struktur halaman TikTok.
+- Source memakai Android Gradle Plugin 8.6.1; workflow memakai Gradle 8.7 dan JDK 17.
